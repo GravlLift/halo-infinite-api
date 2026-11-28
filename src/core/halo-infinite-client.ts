@@ -211,12 +211,12 @@ export class HaloInfiniteClient {
    * @param playlistId - Unique ID for the playlist.
    * @param playerIds - Array of player xuids.
    */
-  public getPlaylistCsr = (
+  public getPlaylistCsr(
     playlistId: string,
     playerIds: string[],
     seasonId?: string,
     init?: Omit<RequestInit, "body" | "method">,
-  ) => {
+  ) {
     const urlParams = new URLSearchParams({
       players: playerIds.map(wrapPlayerId).join(","),
     });
@@ -230,16 +230,16 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
-  };
+  }
 
   /** Get gamertag info for a player.
    * @param gamerTag - Gamertag to lookup.
    */
-  public getUser = (
+  public getUser(
     gamerTag: string,
     init?: Omit<RequestInit, "body" | "method">,
-  ) =>
-    this.executeJsonRequest<UserInfo>(
+  ) {
+    return this.executeJsonRequest<UserInfo>(
       `https://${HaloCoreEndpoints.Profile}.${HaloCoreEndpoints.ServiceDomain}/users/gt(${gamerTag})`,
 
       {
@@ -247,14 +247,15 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
+  }
 
   /** Get gamertag info for several players.
    * @param xuids - Xuids to lookup.
    */
-  public getUsers = (
+  public getUsers(
     xuids: string[],
     init?: Omit<RequestInit, "body" | "method">,
-  ) => {
+  ) {
     return this.executeJsonRequest<UserInfo[]>(
       `https://${HaloCoreEndpoints.Profile}.${
         HaloCoreEndpoints.ServiceDomain
@@ -264,17 +265,17 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
-  };
+  }
 
   /** Get service record for a player.
    * @param gamerTag - Gamertag to lookup.
    */
-  public getUserServiceRecord = (
+  public getUserServiceRecord(
     gamerTagOrWrappedXuid: string,
     queryParameters?: { seasonId?: string; playlistAssetId?: string },
     init?: Omit<RequestInit, "body" | "method">,
-  ) =>
-    this.executeJsonRequest<ServiceRecord>(
+  ) {
+    return this.executeJsonRequest<ServiceRecord>(
       `https://${HaloCoreEndpoints.StatsOrigin}.${
         HaloCoreEndpoints.ServiceDomain
       }/hi/players/${gamerTagOrWrappedXuid}/Matchmade/servicerecord?${new URLSearchParams(
@@ -285,14 +286,15 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
+  }
 
   /** Get playlist information
    * @param playlistId - Unique ID for the playlist.
    */
-  public getPlaylist = async (
+  public async getPlaylist(
     playlistId: string,
     init?: Omit<RequestInit, "body" | "method">,
-  ) => {
+  ) {
     const clearanceToken = await this.clearanceCache.getToken(
       await this.spartanTokenProvider.getSpartanToken(),
     );
@@ -307,15 +309,15 @@ export class HaloInfiniteClient {
         },
       },
     );
-  };
+  }
 
-  public getPlayerMatches = (
+  public getPlayerMatches(
     playerXuid: string,
     type: MatchType = MatchType.All,
     count: number = 25,
     start: number = 0,
     init?: Omit<RequestInit, "body" | "method">,
-  ) => {
+  ) {
     let params: Record<string, string> = {};
     if (type !== MatchType.All) {
       params.type = type.toString();
@@ -332,13 +334,13 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
-  };
+  }
 
-  public getPlayerMatchCount = (
+  public getPlayerMatchCount(
     playerXuid: string,
     init?: Omit<RequestInit, "body" | "method">,
-  ) =>
-    this.executeJsonRequest<MatchCount>(
+  ) {
+    return this.executeJsonRequest<MatchCount>(
       `https://${HaloCoreEndpoints.StatsOrigin}.${
         HaloCoreEndpoints.ServiceDomain
       }/hi/players/${wrapPlayerId(playerXuid)}/matches/count`,
@@ -347,25 +349,27 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
+  }
 
-  public getMatchStats = (
+  public getMatchStats(
     matchId: string,
     init?: Omit<RequestInit, "body" | "method">,
-  ) =>
-    this.executeJsonRequest<MatchStats>(
+  ) {
+    return this.executeJsonRequest<MatchStats>(
       `https://${HaloCoreEndpoints.StatsOrigin}.${HaloCoreEndpoints.ServiceDomain}/hi/matches/${matchId}/stats`,
       {
         ...init,
         method: "get",
       },
     );
+  }
 
-  public getMatchSkill = async (
+  public async getMatchSkill(
     matchId: string,
     playerIds: string[],
     init?: Omit<RequestInit, "body" | "method">,
-  ) =>
-    await this.executeResultsRequest<MatchSkill>(
+  ) {
+    return await this.executeResultsRequest<MatchSkill>(
       `https://${HaloCoreEndpoints.SkillOrigin}.${
         HaloCoreEndpoints.ServiceDomain
       }/hi/matches/${matchId}/skill?players=${playerIds
@@ -376,29 +380,31 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
+  }
 
   /** Gets authoring metadata about a specific asset. */
-  public getAsset = <TAssetType extends keyof AssetKindTypeMap>(
+  public getAsset<TAssetType extends keyof AssetKindTypeMap>(
     assetType: TAssetType,
     assetId: string,
     init?: Omit<RequestInit, "body" | "method">,
-  ) =>
-    this.executeJsonRequest<AssetKindTypeMap[TAssetType]>(
+  ) {
+    return this.executeJsonRequest<AssetKindTypeMap[TAssetType]>(
       `https://${HaloCoreEndpoints.DiscoveryOrigin}.${HaloCoreEndpoints.ServiceDomain}/hi/${assetKindUrlMap[assetType]}/${assetId}`,
       {
         ...init,
         method: "get",
       },
     );
+  }
 
   /** Gets metadata related to a concrete version of a specified asset. */
-  public getSpecificAssetVersion = <TAssetType extends keyof AssetKindTypeMap>(
+  public getSpecificAssetVersion<TAssetType extends keyof AssetKindTypeMap>(
     assetType: TAssetType,
     assetId: string,
     versionId: string,
     init?: Omit<RequestInit, "body" | "method">,
-  ) =>
-    this.executeJsonRequest<AssetKindTypeMap[TAssetType]>(
+  ) {
+    return this.executeJsonRequest<AssetKindTypeMap[TAssetType]>(
       `https://${HaloCoreEndpoints.DiscoveryOrigin}.${HaloCoreEndpoints.ServiceDomain}/hi/${assetKindUrlMap[assetType]}/${assetId}/versions/${versionId}`,
       {
         ...init,
@@ -408,24 +414,26 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
+  }
 
   // Don't be fooled, the "profile" version of this endpoint is worthless
-  public getCurrentUser = (
+  public getCurrentUser(
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<{ xuid: string; notificationsReadDate: string }> =>
-    this.executeJsonRequest(
+  ): Promise<{ xuid: string; notificationsReadDate: string }> {
+    return this.executeJsonRequest(
       `https://${HaloCoreEndpoints.CommsOrigin}.${HaloCoreEndpoints.ServiceDomain}/users/me`,
       {
         ...init,
         method: "get",
       },
     );
+  }
 
-  public getMatchesPrivacy = (
+  public getMatchesPrivacy(
     playerXuid: string,
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<MatchesPrivacy> =>
-    this.executeJsonRequest(
+  ): Promise<MatchesPrivacy> {
+    return this.executeJsonRequest(
       `https://${HaloCoreEndpoints.StatsOrigin}.${
         HaloCoreEndpoints.ServiceDomain
       }/hi/players/${wrapPlayerId(playerXuid)}/matches-privacy`,
@@ -434,12 +442,13 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
+  }
 
-  public updateMatchesPrivacy = (
+  public updateMatchesPrivacy(
     playerXuid: string,
     matchesPrivacy: MatchesPrivacy,
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<MatchesPrivacy> => {
+  ): Promise<MatchesPrivacy> {
     const headers = new Headers(init?.headers);
     headers.set("Content-Type", "application/json");
     return this.executeJsonRequest(
@@ -453,36 +462,38 @@ export class HaloInfiniteClient {
         body: JSON.stringify({ matchesPrivacy }),
       },
     );
-  };
+  }
 
-  public getProgressionFile = <TFileType extends ProgressionFileType>(
+  public getProgressionFile<TFileType extends ProgressionFileType>(
     filename: `${TFileType}/${string}.json`,
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<ProgressionFileTypeMap[TFileType]> =>
-    this.executeJsonRequest(
+  ): Promise<ProgressionFileTypeMap[TFileType]> {
+    return this.executeJsonRequest(
       `https://${HaloCoreEndpoints.GameCmsOrigin}.${HaloCoreEndpoints.ServiceDomain}/hi/Progression/file/${filename}`,
       {
         ...init,
         method: "get",
       },
     );
+  }
 
-  public getMedalsMetadataFile = (
+  public getMedalsMetadataFile(
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<MedalsMetadataFile> =>
-    this.executeJsonRequest(
+  ): Promise<MedalsMetadataFile> {
+    return this.executeJsonRequest(
       `https://${HaloCoreEndpoints.GameCmsOrigin}.${HaloCoreEndpoints.ServiceDomain}/hi/Waypoint/file/medals/metadata.json`,
       {
         ...init,
         method: "get",
       },
     );
+  }
 
-  public getBanSummary = (
+  public getBanSummary(
     xuids: string[],
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<BanSummary> =>
-    this.executeJsonRequest(
+  ): Promise<BanSummary> {
+    return this.executeJsonRequest(
       `https://${HaloCoreEndpoints.BanProcessorOrigin}.${
         HaloCoreEndpoints.ServiceDomain
       }/hi/bansummary?targets=${xuids.map(wrapPlayerId).join(",")}`,
@@ -491,6 +502,7 @@ export class HaloInfiniteClient {
         method: "get",
       },
     );
+  }
 
   public getBanMessage(
     banPath: string,
@@ -505,32 +517,34 @@ export class HaloInfiniteClient {
     );
   }
 
-  public getSeasonCalendar = (
+  public getSeasonCalendar(
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<SeasonCalendarContainer> =>
-    this.executeJsonRequest(
+  ): Promise<SeasonCalendarContainer> {
+    return this.executeJsonRequest(
       `https://${HaloCoreEndpoints.GameCmsOrigin}.${HaloCoreEndpoints.ServiceDomain}/hi/progression/file/calendars/seasons/seasoncalendar.json`,
       {
         ...init,
         method: "get",
       },
     );
+  }
 
-  public getCsrSeasonCalendar = (
+  public getCsrSeasonCalendar(
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<CsrSeasonCalendarContainer> =>
-    this.executeJsonRequest(
+  ): Promise<CsrSeasonCalendarContainer> {
+    return this.executeJsonRequest(
       `https://${HaloCoreEndpoints.GameCmsOrigin}.${HaloCoreEndpoints.ServiceDomain}/hi/Progression/file/Csr/Calendars/CsrSeasonCalendar.json`,
       {
         ...init,
         method: "get",
       },
     );
+  }
 
-  public getSettings = (
+  public getSettings(
     init?: Omit<RequestInit, "body" | "method">,
-  ): Promise<Settings> =>
-    this.executeJsonRequest(
+  ): Promise<Settings> {
+    return this.executeJsonRequest(
       `https://${HaloCoreEndpoints.SettingsOrigin}.${HaloCoreEndpoints.ServiceDomain}/settings/hipc/e2a0a7c6-6efe-42af-9283-c2ab73250c48`,
       {
         ...init,
@@ -538,4 +552,5 @@ export class HaloInfiniteClient {
       },
       true,
     );
+  }
 }
