@@ -62,7 +62,7 @@ const client = new HaloInfiniteClient(
       },
     });
     return token.accessToken;
-  })
+  }),
 );
 
 const user = await client.getUser("GravlLift");

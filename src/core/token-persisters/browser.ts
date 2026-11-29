@@ -5,7 +5,9 @@ export { localStorageTokenPersister } from "./local-storage-token-persister";
 export { inMemoryTokenPersister } from "./in-memory-token-persister";
 
 async function unavailableInBrowser(): Promise<never> {
-  throw new Error("The filesystem token persister is not available in browsers.");
+  throw new Error(
+    "The filesystem token persister is not available in browsers.",
+  );
 }
 
 export const nodeFsTokenPersister: TokenPersister = {

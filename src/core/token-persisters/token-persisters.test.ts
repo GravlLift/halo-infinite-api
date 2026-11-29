@@ -19,10 +19,17 @@ describe("browser token persisters", () => {
   });
 
   test("rejects filesystem operations", async () => {
-    const message = "The filesystem token persister is not available in browsers.";
-    await expect(browserNodeFsTokenPersister.load("token")).rejects.toThrow(message);
-    await expect(browserNodeFsTokenPersister.save("token", {})).rejects.toThrow(message);
-    await expect(browserNodeFsTokenPersister.clear("token")).rejects.toThrow(message);
+    const message =
+      "The filesystem token persister is not available in browsers.";
+    await expect(browserNodeFsTokenPersister.load("token")).rejects.toThrow(
+      message,
+    );
+    await expect(browserNodeFsTokenPersister.save("token", {})).rejects.toThrow(
+      message,
+    );
+    await expect(browserNodeFsTokenPersister.clear("token")).rejects.toThrow(
+      message,
+    );
   });
 });
 
