@@ -1,6 +1,6 @@
 {
   "name": "halo-infinite-api",
-  "version": "15.0.0",
+  "version": "15.0.1",
   "description": "An NPM package for accessing the official Halo Infinite API.",
   "type": "module",
   "main": "dist/index.js",
@@ -14,6 +14,10 @@
     },
     "./token-persisters": {
       "types": "./dist/core/token-persisters/index.d.ts",
+      "browser": {
+        "import": "./dist/core/token-persisters/browser.js",
+        "require": "./dist/core/token-persisters/browser.cjs"
+      },
       "import": "./dist/core/token-persisters/index.js",
       "require": "./dist/core/token-persisters/index.cjs"
     }

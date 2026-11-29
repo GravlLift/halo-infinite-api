@@ -29,6 +29,8 @@ The core requirement to use the endpoints in the library is to have a Spartan to
 
 This library does not provide a way to perform the first step of generating a spartan token, which is to get an Oauth2 access token from Microsoft. Microsoft provides a great set of npm packages for this purpose, [@azure/msal-node](https://www.npmjs.com/package/@azure/msal-node), [@azure/msal-browser](https://www.npmjs.com/package/@azure/msal-browser), [@azure/msal-react](https://www.npmjs.com/package/@azure/msal-react), etc. depending on the flavor of your application.
 
+The `halo-infinite-api/token-persisters` entry supports both Node and browser bundlers. Use `inMemoryTokenPersister` or `localStorageTokenPersister` in browsers; `nodeFsTokenPersister` is only available in Node and rejects operations in browsers. Browser requests may still be subject to CORS restrictions.
+
 Make sure that you [register an Azure Active Directory application](https://docs.microsoft.com/azure/active-directory/develop/quickstart-register-app), as that is how you will make use of the @azure/msal packages.
 
 Below is a simple example of how this library might be used in a console application to get a user's profile:

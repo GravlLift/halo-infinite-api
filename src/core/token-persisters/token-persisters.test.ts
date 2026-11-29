@@ -1,10 +1,30 @@
 import { inMemoryTokenPersister } from "./in-memory-token-persister";
 import { nodeFsTokenPersister } from "./node-fs-token-persister";
+import {
+  inMemoryTokenPersister as browserInMemoryTokenPersister,
+  localStorageTokenPersister as browserLocalStorageTokenPersister,
+  nodeFsTokenPersister as browserNodeFsTokenPersister,
+} from "./browser";
+import { localStorageTokenPersister } from "./local-storage-token-persister";
 import { mkdtempSync, rmSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
 
 // Node only tests
+
+describe("browser token persisters", () => {
+  test("exports the shared browser-compatible persisters", () => {
+    expect(browserInMemoryTokenPersister).toBe(inMemoryTokenPersister);
+    expect(browserLocalStorageTokenPersister).toBe(localStorageTokenPersister);
+  });
+
+  test("rejects filesystem operations", async () => {
+    const message = "The filesystem token persister is not available in browsers.";
+    await expect(browserNodeFsTokenPersister.load("token")).rejects.toThrow(message);
+    await expect(browserNodeFsTokenPersister.save("token", {})).rejects.toThrow(message);
+    await expect(browserNodeFsTokenPersister.clear("token")).rejects.toThrow(message);
+  });
+});
 
 describe("inMemoryTokenPersister", () => {
   test("save and load", () => {
